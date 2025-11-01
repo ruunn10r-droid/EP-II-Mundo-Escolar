@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mundo Escolar</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header class="u-header u-container-12">
+    <div class="u-col-3 u-md-col-12" style="display:flex;gap:12px;align-items:center">
+      <button class="u-hamb" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <strong>Mundo Escolar</strong>
+    </div>
+
+    <nav class="u-nav u-col-9 u-md-col-12" aria-label="principal">
+      <ul>
+        <li><a class="is-active" href="index.html">Início</a></li>
+        <li class="u-has-dd"></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="#carrinho" data-open="#modalCarrinho">Carrinho (<span id="cartCount">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main id="conteudo" class="u-container-12">
+
+    <!-- HERO -->
+    <section class="u-hero u-col-12">
+      <h1>Ofertas da Semana</h1>
+      <p>Toda semana super ofertas para você.</p>
+      <div class="u-card__actions">
+        <button class="u-btn u-btn--secondary" type="button" onclick="ongToast('Cupom STUDENT10 copiado!')">Pegar cupom</button>
+      </div>
+    </section>
+
+    <!-- PRODUTOS / GRID / CARD -->
+    <section id="produtos" class="u-section u-col-12">
+      <h2>Produtos</h2>
+
+      <div class="u-cards">
+        <!-- HEADPHONE -->
+        <article class="u-card">
+          <header class="u-card__header">
+            <h3>Headphone Básico</h3>
+          </header>
+          <img src="assets/img/Phones1.png" alt="Headphone básico preto" loading="eager">
+          <p class="u-help">Ouça suas músicas com som cristalino e equilibrado.</p>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:center">
+            <strong>R$ 99,90</strong> <span class="u-tag">à vista</span>
+          </div>
+          <footer class="u-card__footer">
+            <button class="u-btn u-btn--primary js-add" type="button" data-name="Headset Básico" data-price="99.90">Adicionar</button>
+            <button class="u-btn u-btn--ghost" type="button">Detalhes</button>
+          </footer>
+        </article>
+
+        <!-- MOUSE -->
+        <article class="u-card">
+          <header class="u-card__header">
+            <h3>Mouse Sem Fio</h3>
+          </header>
+          <img src="assets/img/Mouse1.png" alt="Mouse sem fio preto" loading="eager">
+          <p class="u-help">Oferece ótima performance sem fio para uso diário.</p>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:center">
+            <strong>R$ 59,90</strong> <span class="u-tag">-10% no PIX</span>
+          </div>
+          <footer class="u-card__footer">
+            <button class="u-btn u-btn--primary js-add" type="button" data-name="Mouse Sem Fio" data-price="59.90">Adicionar</button>
+            <button class="u-btn" type="button">Detalhes</button>
+          </footer>
+        </article>
+
+        <!-- TECLADO -->
+        <article class="u-card">
+          <header class="u-card__header">
+            <h3>Teclado Compacto</h3>
+          </header>
+          <img src="assets/img/Keyboard1.png" alt="Teclado sem fio preto" loading="eager">
+          <p class="u-help">Durável, confiável e sem fio. Perfeito para uso diário.</p>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:center">
+            <strong>R$ 129,90</strong> <span class="u-tag">frete grátis</span>
+          </div>
+          <footer class="u-card__footer">
+            <button class="u-btn u-btn--primary js-add" type="button" data-name="Teclado Compacto" data-price="129.90">Adicionar</button>
+            <button class="u-btn u-btn--outline" type="button">Detalhes</button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO DE CONTATO -->
+    <section id="contato" class="u-section u-col-12">
+      <h2>Contato</h2>
+      <form class="u-form" novalidate>
+        <div class="u-row">
+          <input id="nome" name="nome" type="text" required placeholder="Seu nome">
+          <small class="u-help">Campo obrigatório.</small>
+        </div>
+        <div class="u-row">
+          <input id="email" name="email" type="email" required placeholder="voce@exemplo.com">
+          <small class="u-help">Informe um email válido.</small>
+        </div>
+        <div class="u-actions">
+          <button class="u-btn u-btn--primary" type="submit">Enviar</button>
+          <button class="u-btn u-btn--ghost" type="reset">Limpar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!--CARRINHO -->
+  <div class="u-modal" id="modalCarrinho" role="dialog" aria-modal="true" aria-labelledby="tCarrinho" aria-hidden="true">
+    <div class="u-modal__backdrop" data-close></div>
+    <div class="u-modal__content" role="document">
+      <header class="u-modal__hd">
+        <h3 id="tCarrinho">Seu carrinho</h3>
+        <button class="u-iconbtn" data-close aria-label="Fechar modal">×</button>
+      </header>
+      <div class="u-modal__bd">
+        <ul id="cartList" style="padding-left:18px;margin:0"></ul>
+        <p><strong>Total: R$ <span id="cartTotal">0,00</span></strong></p>
+      </div>
+      <footer class="u-modal__ft">
+        <button class="u-btn u-btn--secondary" data-close type="button">Fechar</button>
+        <button class="u-btn u-btn--primary" type="button">Finalizar</button>
+      </footer>
+    </div>
+  </div>
+
+  <div id="u-toast-wrap" class="u-toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- JS -->
+  <script defer src="js/app.js"></script>
+  <script>
+    
+    const cart = [];
+    const cartCount = document.getElementById('cartCount');
+    const cartList  = document.getElementById('cartList');
+    const cartTotal = document.getElementById('cartTotal');
+
+    function renderCart(){
+      cartList.innerHTML = cart.map(i => '<li>'+i.name+' — R$ '+i.price.toFixed(2).replace('.',',')+'</li>').join('');
+      const total = cart.reduce((s,i)=>s+i.price,0);
+      cartTotal.textContent = total.toFixed(2).replace('.',',');
+      cartCount.textContent = cart.length;
+    }
+
+    document.querySelectorAll('.js-add').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const item = {name: btn.dataset.name, price: parseFloat(btn.dataset.price)};
+        cart.push(item);
+        renderCart();
+        ongToast(item.name+' adicionado ao carrinho');
+      });
+    });
+  </script>
+</body>
+</html>

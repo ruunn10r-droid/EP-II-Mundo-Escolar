@@ -1,0 +1,31 @@
+:root{
+  --color-primary:#0ea5e9;      
+  --color-primary-600:#0284c7;
+  --color-primary-700:#0369a1;
+
+  --color-secondary:#f59e0b;    
+  --color-secondary-700:#b45309;
+
+  --color-success:#10b981;
+  --color-error:#ef4444;
+  --color-warning:#f59e0b;
+  --color-info:#0284c7;
+
+  --gray-50:#f9fafb; --gray-100:#f3f4f6; --gray-200:#e5e7eb; --gray-300:#d1d5db;
+  --gray-600:#4b5563; --gray-800:#1f2937; --gray-900:#111827;
+
+  --font-xs:.75rem; --font-sm:.875rem; --font-md:1rem; --font-lg:1.25rem; --font-xl:1.5rem; --font-2xl:2rem; --font-3xl:2.5rem;
+  --space-1:8px; --space-2:16px; --space-3:24px; --space-4:32px; --space-5:48px; --space-6:64px;
+
+  --radius:14px; --shadow:0 8px 24px rgba(17,24,39,.12);
+  --font-sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+body{ font-family:var(--font-sans); color:var(--gray-900); background:var(--gray-50); }
+
+.u-nav a:focus-visible,
+.u-btn:focus-visible,
+.u-hamb:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.65), 0 0 0 5px rgba(30,167,253,.45);
+}
+
